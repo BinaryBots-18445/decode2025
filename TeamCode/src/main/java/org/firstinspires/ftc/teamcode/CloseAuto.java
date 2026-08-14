@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 @Autonomous (name="Close Auto", group="Robot")
-public class RedFarAuto extends LinearOpMode {
+public class CloseAuto extends LinearOpMode {
     MechanumDrive md;
     HardwareControl hc;
 
@@ -21,11 +21,11 @@ public class RedFarAuto extends LinearOpMode {
             {
                 for (int i = 0; i < 3; i++) {
 
-                    ((DcMotorEx) hc.shooter).setVelocity(1850);
-                    sleep(4500);
-                    hc.agitator.setPower(1);
+                    ((DcMotorEx) hc.shooter).setVelocity(1200);
+                    sleep(5500);
+//                    hc.agitator.setPower(1);
                     hc.feeder.setPower(-1);
-                    sleep(1250);
+                    sleep(750);
                     hc.feeder.setPower(0);
 
                 }

@@ -5,13 +5,13 @@
 //import com.qualcomm.robotcore.hardware.DcMotorEx;
 //
 //@Autonomous (name="Blue" + Far Auto", group="Robot")
-
+//
 //import com.qualcomm.robotcore.eventloop.opmode.Disabled;
-
+//
 //@Disabled
 //import com.qualcomm.robotcore.eventloop.opmode.Disabled;
-
-
+//
+//
 //public class BlueFarAuto extends LinearOpMode {
 //    MechanumDrive md;
 //    HardwareControl hc;
@@ -44,4 +44,4 @@
 //        run_once = false;
 //    }
 //}
-
+//

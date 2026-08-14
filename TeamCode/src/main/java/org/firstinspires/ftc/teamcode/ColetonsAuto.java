@@ -20,9 +20,9 @@ public class ColetonsAuto extends LinearOpMode {
         double rotations = RPM * launchingPower;
         System.out.println("RPM: " + rotations);
         sleep(5000);
-        hc.agitator.setPower(1);
-        double agitatorPower = hc.agitator.getPower();
-        System.out.println("Agitator Power: " + agitatorPower);
+//        hc.agitator.setPower(1);
+//        double agitatorPower = hc.agitator.getPower();
+//        System.out.println("Agitator Power: " + agitatorPower);
         hc.feeder.setPower(-1);
         double feederPower = hc.feeder.getPower();
         System.out.println("Feeder Power: " + feederPower);

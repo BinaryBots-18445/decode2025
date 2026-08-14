@@ -38,7 +38,7 @@ public class BinaryBotsTeleop extends LinearOpMode {
     double myAprilTagDetections;
     boolean targetFound = false;
     VisionPortal visionPortal;
-    private static final int bankVelocity = 1350;
+    private static final int bankVelocity = 1200;
     private static final int farVelocity = 1900;
     private static final int maxVelocity = 2200;
     
@@ -88,7 +88,7 @@ public class BinaryBotsTeleop extends LinearOpMode {
                 if (detection.id == DESIRED_TAG_ID) {
                     // This is the tag we want to move towards
                     targetFound = true;
-                    // Set here so that we know which tag is detected.
+                    // Set here so that we know which tag is detecte dc.
                     desiredTag = detection;
 
                     telemetry.addData("April tag found: ",  detection.id);
@@ -144,14 +144,14 @@ public class BinaryBotsTeleop extends LinearOpMode {
         boolean shooterSlow = false;
         boolean aPressedLast = gamepad1.a;
         boolean shooterButton = gamepad2.a;
-        boolean agitatorButton = gamepad2.b;
+//        boolean agitatorButton = gamepad2.b;
         boolean feederButton = gamepad2.left_bumper;
         boolean x2PressedLast = gamepad2.x;
         boolean rb2PressedLast = gamepad2.right_bumper;
         boolean y2PressedLast = gamepad2.y;
         boolean shooterStart = false;
         boolean intakeStart = false;
-        boolean aStart = false;
+//        boolean aStart = false;
         boolean b2pressedLast = gamepad2.b;
         boolean a2PressedLast = gamepad2.a;
         boolean fStart = false;
@@ -160,7 +160,7 @@ public class BinaryBotsTeleop extends LinearOpMode {
         double leftY = gamepad1.left_stick_y;
         double leftX = -gamepad1.left_stick_x;
         double rightX = gamepad1.right_stick_x;
-        double shooterVelocity = 1900;
+        double shooterVelocity = 1200;
         while(opModeIsActive()) {
 //            telemetryAprilTag();
             //telemetry.update();
@@ -169,7 +169,7 @@ public class BinaryBotsTeleop extends LinearOpMode {
             leftX = -gamepad1.left_stick_x;
             rightX = gamepad1.right_stick_x;
             shooterButton = gamepad2.a;
-            agitatorButton = gamepad2.b;
+//            agitatorButton = gamepad2.b;
             if (gamepad1.a && !aPressedLast) {
                 slowMode = !slowMode; //toggle
             }
@@ -204,15 +204,15 @@ public class BinaryBotsTeleop extends LinearOpMode {
             }else{
                 hc.shooter.setPower(0);
             }
-            if (gamepad2.b && !b2pressedLast){
-                aStart = !aStart;
-            }
-            b2pressedLast = gamepad2.b;
-            if (aStart){
-                hc.agitator.setPower(1);
-            }else{
-                hc.agitator.setPower(0);
-            }
+//            if (gamepad2.b && !b2pressedLast){
+//                aStart = !aStart;
+//            }
+//            b2pressedLast = gamepad2.b;
+//            if (aStart){
+//                hc.agitator.setPower(1);
+//            }else{
+//                hc.agitator.setPower(0);
+//            }
             if (gamepad2.a && !a2PressedLast){
                 fStart = !fStart;
             }

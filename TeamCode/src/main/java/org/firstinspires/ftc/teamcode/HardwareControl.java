@@ -72,7 +72,7 @@ public class HardwareControl {
     protected DcMotorEx backright = null;
 //    protected DcMotorEx intake = null;
     protected DcMotor shooter = null;
-    protected CRServo agitator = null;
+//    protected CRServo agitator = null;
     protected DcMotor feeder = null;
     LinearOpMode opMode;
     //counts per motor rev means the number the encoder gives you when the shaft of the motor completes one full turn/revolution
@@ -104,7 +104,7 @@ public class HardwareControl {
         backright = opMode.hardwareMap.get(DcMotorEx.class, "backright");
         shooter = opMode.hardwareMap.get(DcMotorEx.class, "shooter");
 //        intake = opMode.hardwareMap.get(DcMotorEx.class, "intake");
-        agitator = opMode.hardwareMap.get(CRServo.class, "agitator");
+//        agitator = opMode.hardwareMap.get(CRServo.class, "agitator");
         feeder = opMode.hardwareMap.get(DcMotorEx.class, "feeder");
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // Pushing the left stick forward MUST make robot go forward. So adjust these two lines based on your first test drive.

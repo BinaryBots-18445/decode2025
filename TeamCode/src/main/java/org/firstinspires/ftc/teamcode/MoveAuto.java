@@ -15,7 +15,7 @@ public class MoveAuto extends LinearOpMode {
     public void shootArtifacts(){
         hc.shooter.setPower(-0.7);
         sleep(5000);
-        hc.agitator.setPower(1);
+//        hc.agitator.setPower(1);
         hc.feeder.setPower(-1);
         sleep(1500);
         hc.feeder.setPower(0);
