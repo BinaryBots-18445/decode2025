@@ -31,90 +31,90 @@ public class BinaryBotsTeleop extends LinearOpMode {
     HardwareControl hc;
     AprilTagDetection myAprilTagDetection;
 
-    private AprilTagProcessor aprilTag;
-    private static final boolean USE_WEBCAM = true; // Used for managing the AprilTag detection process.
-    private AprilTagDetection desiredTag = null;
-    private static final int DESIRED_TAG_ID = 21 ;
-    double myAprilTagDetections;
-    boolean targetFound = false;
-    VisionPortal visionPortal;
-    private static final int bankVelocity = 1200;
-    private static final int farVelocity = 1900;
-    private static final int maxVelocity = 2200;
-    
-
-
-
-    private void initAprilTag() {
-        // Create the AprilTag processor by using a builder.
-        aprilTag = new AprilTagProcessor.Builder()
-                .setDrawAxes(true)
-                .setDrawCubeProjection(true)
-                .setDrawTagID(true)
-                .setDrawTagOutline(true)
-                .setLensIntrinsics(736.342,736.342,371.36,277.445)
-                .build();
-        // Adjust Image Decimation to trade-off detection-range for detection-rate.
-        // e.g. Some typical detection data using a Logitech C920 WebCam
-        // Decimation = 1 ..  Detect 2" Tag from 10 feet away at 10 Frames per second
-        // Decimation = 2 ..  Detect 2" Tag from 6  feet away at 22 Frames per second
-        // Decimation = 3 ..  Detect 2" Tag from 4  feet away at 30 Frames Per Second
-        // Decimation = 3 ..  Detect 5" Tag from 10 feet away at 30 Frames Per Second
-        // Note: Decimation can be changed on-the-fly to adapt during a match.
-        aprilTag.setDecimation(2);
-
-        // Create the vision portal by using a builder.
-
-        if (USE_WEBCAM) {
-            visionPortal = new VisionPortal.Builder()
-                    .setCamera(hardwareMap.get(WebcamName.class, "Webcam 1"))
-                    .addProcessor(aprilTag)
-                    .build();
-        } else {
-            visionPortal = new VisionPortal.Builder()
-                    .setCamera(BuiltinCameraDirection.BACK)
-                    .addProcessor(aprilTag)
-                    .build();
-        }
-    }
-    private void telemetryAprilTag() {
-
-        List<AprilTagDetection> currentDetections = aprilTag.getDetections();
-        telemetry.addData("# AprilTags Detected", currentDetections.size());
-
-        // Step through the list of detections and display info for each one.
-        for (AprilTagDetection detection : currentDetections) {
-//            if (detection.metadata != null) {
-                if (detection.id == DESIRED_TAG_ID) {
-                    // This is the tag we want to move towards
-                    targetFound = true;
-                    // Set here so that we know which tag is detecte dc.
-                    desiredTag = detection;
-
-                    telemetry.addData("April tag found: ",  detection.id);
-                    telemetry.addLine(String.format("XYZ %6.1f %6.1f %6.1f  (inch)", 2, desiredTag.ftcPose.bearing, 2));
-
-                    md.MoveRobot(desiredTag.ftcPose.range, 0,0,1);
-                    telemetry.addLine(String.format("\n==== (ID %d) %s", desiredTag.id, desiredTag.metadata.name));
-                    telemetry.addLine(String.format("XYZ %6.1f %6.1f %6.1f  (inch)", desiredTag.ftcPose.x, desiredTag.ftcPose.y, desiredTag.ftcPose.z));
-                    telemetry.addLine(String.format("PRY %6.1f %6.1f %6.1f  (deg)", desiredTag.ftcPose.pitch, desiredTag.ftcPose.roll, desiredTag.ftcPose.yaw));
-                    telemetry.addLine(String.format("RBE %6.1f %6.1f %6.1f  (inch, deg, deg)", desiredTag.ftcPose.range, desiredTag.ftcPose.bearing, desiredTag.ftcPose.elevation));        // Add "key" information to telemetry
-                    telemetry.addLine("\nkey:\nXYZ = X (Right), Y (Forward), Z (Up) dist.");
-                    telemetry.addLine("PRY = Pitch, Roll & Yaw (XYZ Rotation)");
-                    telemetry.addLine("RBE = Range, Bearing & Elevation");
-
-
+//    private AprilTagProcessor aprilTag;
+//    private static final boolean USE_WEBCAM = true; // Used for managing the AprilTag detection process.
+//    private AprilTagDetection desiredTag = null;
+//    private static final int DESIRED_TAG_ID = 21 ;
+//    double myAprilTagDetections;
+//    boolean targetFound = false;
+//    VisionPortal visionPortal;
+//    private static final int bankVelocity = 1200;
+//    private static final int farVelocity = 1900;
+//    private static final int maxVelocity = 2200;
 //
-
-                    sleep(1000);
-                } else {
-                    // This tag is in the library, but we do not want to track it right now.
-                    targetFound = false;
-                    telemetry.addData("Skipping", "Tag ID %d is not desired", detection.id);
-                }
-            }
-      //  }
-    }
+//
+//
+//
+//    private void initAprilTag() {
+//        // Create the AprilTag processor by using a builder.
+//        aprilTag = new AprilTagProcessor.Builder()
+//                .setDrawAxes(true)
+//                .setDrawCubeProjection(true)
+//                .setDrawTagID(true)
+//                .setDrawTagOutline(true)
+//                .setLensIntrinsics(736.342,736.342,371.36,277.445)
+//                .build();
+//        // Adjust Image Decimation to trade-off detection-range for detection-rate.
+//        // e.g. Some typical detection data using a Logitech C920 WebCam
+//        // Decimation = 1 ..  Detect 2" Tag from 10 feet away at 10 Frames per second
+//        // Decimation = 2 ..  Detect 2" Tag from 6  feet away at 22 Frames per second
+//        // Decimation = 3 ..  Detect 2" Tag from 4  feet away at 30 Frames Per Second
+//        // Decimation = 3 ..  Detect 5" Tag from 10 feet away at 30 Frames Per Second
+//        // Note: Decimation can be changed on-the-fly to adapt during a match.
+//        aprilTag.setDecimation(2);
+//
+//        // Create the vision portal by using a builder.
+//
+//        if (USE_WEBCAM) {
+//            visionPortal = new VisionPortal.Builder()
+//                    .setCamera(hardwareMap.get(WebcamName.class, "Webcam 1"))
+//                    .addProcessor(aprilTag)
+//                    .build();
+//        } else {
+//            visionPortal = new VisionPortal.Builder()
+//                    .setCamera(BuiltinCameraDirection.BACK)
+//                    .addProcessor(aprilTag)
+//                    .build();
+//        }
+//    }
+//    private void telemetryAprilTag() {
+//
+//        List<AprilTagDetection> currentDetections = aprilTag.getDetections();
+//        telemetry.addData("# AprilTags Detected", currentDetections.size());
+//
+//        // Step through the list of detections and display info for each one.
+//        for (AprilTagDetection detection : currentDetections) {
+////            if (detection.metadata != null) {
+//                if (detection.id == DESIRED_TAG_ID) {
+//                    // This is the tag we want to move towards
+//                    targetFound = true;
+//                    // Set here so that we know which tag is detecte dc.
+//                    desiredTag = detection;
+//
+//                    telemetry.addData("April tag found: ",  detection.id);
+//                    telemetry.addLine(String.format("XYZ %6.1f %6.1f %6.1f  (inch)", 2, desiredTag.ftcPose.bearing, 2));
+//
+//                    md.MoveRobot(desiredTag.ftcPose.range, 0,0,1);
+//                    telemetry.addLine(String.format("\n==== (ID %d) %s", desiredTag.id, desiredTag.metadata.name));
+//                    telemetry.addLine(String.format("XYZ %6.1f %6.1f %6.1f  (inch)", desiredTag.ftcPose.x, desiredTag.ftcPose.y, desiredTag.ftcPose.z));
+//                    telemetry.addLine(String.format("PRY %6.1f %6.1f %6.1f  (deg)", desiredTag.ftcPose.pitch, desiredTag.ftcPose.roll, desiredTag.ftcPose.yaw));
+//                    telemetry.addLine(String.format("RBE %6.1f %6.1f %6.1f  (inch, deg, deg)", desiredTag.ftcPose.range, desiredTag.ftcPose.bearing, desiredTag.ftcPose.elevation));        // Add "key" information to telemetry
+//                    telemetry.addLine("\nkey:\nXYZ = X (Right), Y (Forward), Z (Up) dist.");
+//                    telemetry.addLine("PRY = Pitch, Roll & Yaw (XYZ Rotation)");
+//                    telemetry.addLine("RBE = Range, Bearing & Elevation");
+//
+//
+////
+//
+//                    sleep(1000);
+//                } else {
+//                    // This tag is in the library, but we do not want to track it right now.
+//                    targetFound = false;
+//                    telemetry.addData("Skipping", "Tag ID %d is not desired", detection.id);
+//                }
+//            }
+//      //  }
+//    }
 
 
     /**
@@ -123,7 +123,7 @@ public class BinaryBotsTeleop extends LinearOpMode {
      * This function initializes the motors so that they can be used in the loop function.
      */
     public void runOpMode() {
-        initAprilTag();
+//        initAprilTag();
         telemetry.addData("DS preview on/off", "3 dots, Camera Stream");
         telemetry.addData(">", "Touch START to start OpMode");
         telemetry.update();
@@ -180,14 +180,14 @@ public class BinaryBotsTeleop extends LinearOpMode {
             double shooterMultiplier = shooterSlow ? 0.7 : 0.9;
             md.MoveRobot(leftY, leftX, rightX, speedMultiplier);
             telemetry.addData("current speed", speedMultiplier);
-            telemetry.addData("Shooter Velocity", ((DcMotorEx) hc.shooter).getVelocity());
+//            telemetry.addData("Shooter Velocity", ((DcMotorEx) hc.shooter).getVelocity());
             telemetry.update();
-            if (gamepad2.right_bumper && !rb2PressedLast) {
-                shooterVelocity = bankVelocity;
-            }
-            rb2PressedLast = gamepad2.right_bumper;
-            if (gamepad2.y && !y2PressedLast) {
-                shooterStart = !shooterStart;
+//            if (gamepad2.right_bumper && !rb2PressedLast) {
+//                shooterVelocity = bankVelocity;
+//            }
+//            rb2PressedLast = gamepad2.right_bumper;
+//            if (gamepad2.y && !y2PressedLast) {
+/*                shooterStart = !shooterStart;
             }
 
             if (gamepad2.x && !x2PressedLast) {
@@ -220,7 +220,7 @@ public class BinaryBotsTeleop extends LinearOpMode {
             if (fStart){
                 hc.feeder.setPower(-1);
             }else{
-                hc.feeder.setPower(0);
+                hc.feeder.setPower(0);*/
 //                b1PressedLast = gamepad1.b;
 //                if (gamepad1.b && !b1PressedLast) {
 //                    intakeStart = ! intakeStart;
@@ -233,8 +233,8 @@ public class BinaryBotsTeleop extends LinearOpMode {
 //                }
             }
         }
-            telemetry.update();
+//            telemetry.update();
         }
-    }
+//    }
 
 

@@ -71,9 +71,9 @@ public class HardwareControl {
     protected DcMotorEx backleft = null;
     protected DcMotorEx backright = null;
 //    protected DcMotorEx intake = null;
-    protected DcMotor shooter = null;
+//    protected DcMotor shooter = null;
 //    protected CRServo agitator = null;
-    protected DcMotor feeder = null;
+//    protected DcMotor feeder = null;
     LinearOpMode opMode;
     //counts per motor rev means the number the encoder gives you when the shaft of the motor completes one full turn/revolution
     //https://www.andymark.com/products/neverest-classic-40-gearmotor
@@ -102,24 +102,24 @@ public class HardwareControl {
         frontright = opMode.hardwareMap.get(DcMotorEx.class, "frontright");
         backleft = opMode.hardwareMap.get(DcMotorEx.class, "backleft");
         backright = opMode.hardwareMap.get(DcMotorEx.class, "backright");
-        shooter = opMode.hardwareMap.get(DcMotorEx.class, "shooter");
+//        shooter = opMode.hardwareMap.get(DcMotorEx.class, "shooter");
 //        intake = opMode.hardwareMap.get(DcMotorEx.class, "intake");
 //        agitator = opMode.hardwareMap.get(CRServo.class, "agitator");
-        feeder = opMode.hardwareMap.get(DcMotorEx.class, "feeder");
+//        feeder = opMode.hardwareMap.get(DcMotorEx.class, "feeder");
         // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
         // Pushing the left stick forward MUST make robot go forward. So adjust these two lines based on your first test drive.
         // Note: The settings here assume direct drive on left and right wheels.  Gear Reduction or 90 Deg drives may require direction flips
-        frontleft.setDirection(DcMotor.Direction.REVERSE);
-        frontright.setDirection(DcMotor.Direction.FORWARD);
+        frontleft.setDirection(DcMotor.Direction.FORWARD);
+        frontright.setDirection(DcMotor.Direction.REVERSE);
         backleft.setDirection(DcMotor.Direction.FORWARD);
-        backright.setDirection(DcMotor.Direction.REVERSE);
-        shooter.setDirection(DcMotor.Direction.REVERSE);
+        backright.setDirection(DcMotor.Direction.FORWARD);
+//        shooter.setDirection(DcMotor.Direction.REVERSE);
 
         frontleft.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         frontright.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         backleft.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         backright.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+//        shooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         // note from raymond: maybe we should use RUN_TO_POSITION instead?
         frontleft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         frontright.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -130,8 +130,8 @@ public class HardwareControl {
         frontright.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backleft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backright.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        feeder.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        shooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+//        feeder.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 //        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // Send telemetry message to indicate successful Encoder reset
